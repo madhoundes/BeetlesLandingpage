@@ -3,6 +3,12 @@ import { useEffect } from 'react'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import appIcon from './assets/App-icon-web@2.png'
 import appStoreBadge from './assets/Appstore.svg'
+import iconEndless from './assets/icons/Endless swiping.png'
+import iconOneDay from './assets/icons/One introduction_a day.jpg'
+import iconPressure from './assets/icons/Pressure to_reply fast.jpg'
+import iconRespond from "./assets/icons/Respond when_you're ready.jpg"
+import iconSmallTalk from './assets/icons/Small talk that_goes nowhere.jpg'
+import iconPrompt from './assets/icons/Start with a_shared prompt.jpg'
 import mockupTransparent from './assets/mockup-transparent.webp'
 
 type IconName = 'sun' | 'prompt' | 'chat' | 'pause' | 'match' | 'leaf'
@@ -13,6 +19,19 @@ type CardItem = {
   title: string
   body: string
   icon: IconName
+}
+
+type ComparisonCard = {
+  typical: {
+    title: string
+    body: string
+    icon: string
+  }
+  beetles: {
+    title: string
+    body: string
+    icon: string
+  }
 }
 
 const steps: CardItem[] = [
@@ -33,10 +52,43 @@ const steps: CardItem[] = [
   },
 ]
 
-const experienceCards = [
-  'No pressure to reply instantly',
-  'Conversations that actually matter',
-  'Take your time',
+const comparisonCards: ComparisonCard[] = [
+  {
+    typical: {
+      title: 'Endless swiping',
+      body: 'Too many choices, not enough connection.',
+      icon: iconEndless,
+    },
+    beetles: {
+      title: 'One introduction a day',
+      body: 'Quality over quantity. Real people, not crowds.',
+      icon: iconOneDay,
+    },
+  },
+  {
+    typical: {
+      title: 'Small talk that goes nowhere',
+      body: 'Hard to start. Easy to lose interest.',
+      icon: iconSmallTalk,
+    },
+    beetles: {
+      title: 'Start with a shared prompt',
+      body: 'Real context. Better conversations.',
+      icon: iconPrompt,
+    },
+  },
+  {
+    typical: {
+      title: 'Pressure to reply fast',
+      body: 'Notifications, timers, and expectations.',
+      icon: iconPressure,
+    },
+    beetles: {
+      title: "Respond when you're ready",
+      body: 'No pressure. Just real connection.',
+      icon: iconRespond,
+    },
+  },
 ]
 
 const features: CardItem[] = [
@@ -224,19 +276,61 @@ function LandingPage() {
       </section>
 
       <section className="experience-section section-pad" aria-labelledby="experience-title">
-        <div className="section-copy centered">
+        <div className="experience-copy section-copy">
           <AnimatedText as="p" className="eyebrow" delay={0} text="Experience" />
-          <AnimatedText as="h2" id="experience-title" delay={0.12} text="What Beetles feels like" />
+          <AnimatedText as="h2" id="experience-title" delay={0.12} text="Why Beetles feels different" />
+          <span className="experience-divider" aria-hidden="true" />
           <p>
-            A quieter space for people who want presence, not performance.
+            A calmer way to meet people, designed around real connection.
           </p>
         </div>
-        <div className="quote-stack">
-          {experienceCards.map((phrase) => (
-            <blockquote className="quote-card reveal" key={phrase}>
-              <span aria-hidden="true">“</span>
-              <p>{phrase}</p>
-            </blockquote>
+        <div className="comparison-board" aria-label="Typical dating apps compared with Beetles">
+          <div className="comparison-labels" aria-hidden="true">
+            <span>Typical dating apps</span>
+            <img
+              className="comparison-beetles-logo"
+              src={appIcon}
+              alt=""
+              width={112}
+              height={112}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          {comparisonCards.map((card) => (
+            <article className="comparison-card reveal" key={card.typical.title}>
+              <div className="comparison-side comparison-side-muted">
+                <span className="comparison-mobile-label">Typical dating apps</span>
+                <span className="comparison-icon-badge">
+                  <img src={card.typical.icon} alt="" loading="lazy" decoding="async" />
+                </span>
+                <div>
+                  <h3>{card.typical.title}</h3>
+                  <p>{card.typical.body}</p>
+                </div>
+              </div>
+              <span className="comparison-arrow" aria-hidden="true">
+                →
+              </span>
+              <div className="comparison-side comparison-side-bright">
+                <img
+                  className="comparison-mobile-label comparison-beetles-logo"
+                  src={appIcon}
+                  alt="Beetles"
+                  width={112}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="comparison-icon-badge">
+                  <img src={card.beetles.icon} alt="" loading="lazy" decoding="async" />
+                </span>
+                <div>
+                  <h3>{card.beetles.title}</h3>
+                  <p>{card.beetles.body}</p>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </section>
