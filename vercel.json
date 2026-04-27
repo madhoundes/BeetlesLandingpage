@@ -7,6 +7,14 @@
     {
       "source": "/privacy.html",
       "destination": "/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/index.html"
     }
   ]
 }
