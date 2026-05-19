@@ -15,6 +15,14 @@
     {
       "source": "/terms.html",
       "destination": "/index.html"
+    },
+    {
+      "source": "/childsaftey",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/childsaftey.html",
+      "destination": "/index.html"
     }
   ]
 }
