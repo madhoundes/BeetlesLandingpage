@@ -1,79 +1,89 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
-
 :root {
-  --background: #f7f3ea;
-  --surface: rgb(255 255 255 / 70%);
-  --surface-strong: #ffffff;
-  --ink: #221d13;
-  --muted: #756d5f;
-  --muted-strong: #5f574b;
-  --gold: #eab308;
-  --gold-deep: #9b7200;
-  --gold-soft: #fde68a;
-  --cream: #fff3c4;
-  --radius-xl: 2rem;
-  --shadow-card: 0 22px 70px rgb(74 61 32 / 8%), inset 0 0 0 1px rgb(74 61 32 / 5%);
-  --shadow-phone: 0 34px 110px rgb(74 61 32 / 17%), inset 0 0 0 1px rgb(74 61 32 / 8%);
-  --shadow-button: 0 12px 34px rgb(234 179 8 / 22%);
-  --shadow-button-hover: 0 16px 42px rgb(234 179 8 / 27%);
-  --motion-duration: 900ms;
-  --motion-duration-soft: 680ms;
-  --motion-duration-long: 1200ms;
-  --motion-step: 100ms;
-  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans:
-    ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI',
-    Roboto, Helvetica, Arial, sans-serif;
+  /* Figma: Landing D tokens */
+  --bg: #fffdf8;
+  --ink: #1f1a12;
+  --text: #5c5446;
+  --subtle: #8e8676;
+  --honey: #f7c95c;
+  --butter: #fff1c4;
+  --stone: #efebe3;
+  --coral: #c8432b;
+  --sun: #fadb8a;
+  --line: #e2dcd0;
+  --line-soft: #e9e3d6;
+  --shadow-float: 0 14px 32px -6px rgb(92 69 15 / 12%);
+  --shadow-float-strong: 0 14px 32px -6px rgb(92 69 15 / 12%), 0 14px 32px -6px rgb(92 69 15 / 12%);
 
-  font: 17px/1.5 var(--font-sans);
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --page-pad: clamp(20px, 8.333vw, 120px);
+  --content: 1200px;
+  --gutter: 24px;
+  --section-top: clamp(72px, 8.333vw, 120px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 12% 8%, rgb(253 230 138 / 34%), transparent 28rem),
-    linear-gradient(180deg, #fffaf0 0%, var(--background) 44%, #f5f0e6 100%);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#root {
-  min-height: 100svh;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 h1,
 h2,
-h3 {
-  color: var(--ink);
+h3,
+p {
+  margin: 0;
 }
 
-h1,
-h2 {
-  letter-spacing: -0.018em;
-}
-
-h3 {
-  letter-spacing: -0.012em;
-}
-
-button,
 a {
+  color: inherit;
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-a:focus-visible {
-  outline: 3px solid rgb(234 179 8 / 55%);
-  outline-offset: 4px;
+:focus-visible {
+  outline: 3px solid rgb(200 67 43 / 55%);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

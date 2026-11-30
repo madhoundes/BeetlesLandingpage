@@ -1,45 +1,57 @@
 # Beetles Landing Page
 
-![Beetles Landing Page Preview](src/assets/new-hero-optmized.webp)
+![Beetles landing page preview](docs/preview.webp)
 
-Beetles is a **slow dating** landing page focused on intentional connection, calm UX, and App Store friendly positioning.  
-Built with **React**, **TypeScript**, and **Vite**.
+Beetles is a calm social app for meeting people nearby through shared interests: make friends, or look for a partner, without endless swiping.
+This is the marketing site, built with **React**, **TypeScript**, **Vite** and **Motion**, implemented from the Figma file *Friendzy UI Kit, Beetleapp* (frame "Landing D, Inspo, Desktop 1440").
 
-## Why Beetles feels different (Experience)
+## Sections
 
-This section (`.experience-section` in `App.tsx`) introduces the “Experience” area with the headline **Why Beetles feels different** and the line: *A calmer way to meet people, designed around real connection.* A short gold accent divider sits under the title.
+| Section | File | Notes |
+| --- | --- | --- |
+| Nav | `src/components/SiteNav.tsx` | Sticky, compacts with a blurred background on scroll |
+| Hero | `src/sections/Hero.tsx` | Word by word headline reveal, floating cards with idle drift and scroll parallax |
+| Word band | `src/sections/WordBand.tsx` | Endless marquee that speeds up and reverses with scroll velocity |
+| Two ways in | `src/sections/TwoWays.tsx` | Make Friends and Search Partners phone tiles with depth parallax |
+| Small posts | `src/sections/SmallPosts.tsx` | Voice notes, Questions, Polls and Plans |
+| Real life | `src/sections/RealLife.tsx` | Photo zig zag with zoom out on scroll |
+| From hello to a plan | `src/sections/Steps.tsx` | Four steps with drawn rules and popping numbers |
+| Premium | `src/sections/Premium.tsx` | Free vs Premium table and price tile |
+| Final CTA | `src/sections/FinalCta.tsx` | Animated WebGL honey shader background, phones rise on scroll |
+| Footer | `src/components/SiteFooter.tsx` | Product and Legal links, oversized wordmark |
 
-The main content is a **comparison board** (`comparison-board`) that pairs **typical dating apps** with **Beetles** in three side‑by‑side cards, each with icon badges, titles, and supporting copy:
+All App Store buttons link to the live listing: https://apps.apple.com/ca/app/beetles-app/id6767211172 (see `src/lib/links.ts`).
 
-1. **Endless swiping** — *Too many choices, not enough connection.* → **One introduction a day** — *Quality over quantity. Real people, not crowds.*
-2. **Small talk that goes nowhere** — *Hard to start. Easy to lose interest.* → **Start with a shared prompt** — *Real context. Better conversations.*
-3. **Pressure to reply fast** — *Notifications, timers, and expectations.* → **Respond when you’re ready** — *No pressure. Just real connection.*
+## Shader background
 
-Copy and image paths for these rows are defined in the `comparisonCards` array in `App.tsx` (icons under `src/assets/icons/`). The board uses a two‑column label row (muted “Typical dating apps” vs Beetles logo), then each row is a `comparison-card` with a centered arrow between the two sides. Styles live under `.experience-section`, `.comparison-board`, and related classes in `App.css`.
+`src/components/HoneyShader.tsx` is a WebGL2 port of the core of Figma's first party "Moving gradient" shader fill (domain warped Perlin noise, OKLab colour blending and satin lighting), tuned to the honey palette. It renders at reduced resolution, caps at 30 fps, pauses when off screen or in a background tab, shows a still frame for `prefers-reduced-motion`, and falls back to a CSS gradient when WebGL2 is unavailable.
 
-## Tech stack
+## Motion
 
-- React
-- TypeScript
-- Vite
-- Framer Motion / Motion
-- CSS
+Motion helpers live in `src/lib/motion.ts` (variants, `useParallax`) and `src/components/motion.tsx` (`Stagger`, `AnimatedHeading`, `Parallax`). The app is wrapped in `MotionConfig reducedMotion="user"`, and every scroll linked effect is disabled when the visitor prefers reduced motion.
+
+## Legal pages
+
+| Route | Source |
+| --- | --- |
+| `/privacy` | `src/content/legal/privacy.html` |
+| `/terms` | `src/content/legal/terms.html` |
+| `/cookies` | `src/content/legal/cookies.html` |
+| `/childsaftey` | `src/pages/ChildSafetyContent.tsx` |
+
+The privacy, terms and cookie pages are generated from the October 23, 2025 drafts (`.docx`). Word list numbers were resolved with LibreOffice and baked in, so section numbers match the documents' own cross references. The drafts still contain blanks (contact email, mailing address, the privacy "Last Updated" date); fill them in directly in the HTML files above. Vercel rewrites for these routes are in `vercel.json`.
 
 ## Project structure
 
 ```txt
-.
-├─ public/
-├─ src/
-│  ├─ assets/
-│  ├─ components/        (optional — create as the UI grows)
-│  ├─ pages/             (optional — create if you split routes/pages)
-│  ├─ App.tsx
-│  ├─ App.css
-│  ├─ index.css
-│  └─ main.tsx
-├─ README.md
-└─ package.json
+src/
+  assets/figma/     artwork exported from the Figma file
+  components/       brand pieces, nav, footer, tiles, shader, motion components
+  content/legal/    generated legal documents
+  lib/              links, layout and motion helpers
+  pages/            landing and legal pages
+  sections/         landing page sections
+  App.tsx           routing by pathname
 ```
 
 ## Local setup
