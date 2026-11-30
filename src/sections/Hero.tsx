@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'motion/react'
 import heroWoman from '../assets/figma/hero-woman.webp'
 import iconPlay from '../assets/figma/icon-play.svg'
 import softSun from '../assets/figma/soft-sun.svg'
@@ -39,7 +39,8 @@ export function Hero() {
     observer.observe(visual)
     return () => observer.disconnect()
   }, [])
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const { scrollYProgress: rawProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const scrollYProgress = useSpring(rawProgress, { stiffness: 160, damping: 30, mass: 0.4 })
   const drift = (distance: number) => (reduce ? [0, 0] : [0, distance])
   const boxY = useTransform(scrollYProgress, [0, 1], drift(60))
   const womanY = useTransform(scrollYProgress, [0, 1], drift(-40))

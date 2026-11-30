@@ -1,6 +1,6 @@
-import { motion, type Variants } from 'motion/react'
-import { AnimatedHeading, Stagger } from '../components/motion'
-import { easeOut } from '../lib/motion'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { AnimatedHeading } from '../components/motion'
 
 const steps = [
   { title: 'Pick your interests', body: 'Coffee, hiking, live music, books. Your feed starts from what you like.' },
@@ -9,39 +9,66 @@ const steps = [
   { title: 'Meet at a plan', body: 'Join a small plan in a public place, or make your own.' },
 ]
 
-const step: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeOut } },
-}
-
-const rule: Variants = {
-  hidden: { scaleX: 0 },
-  visible: { scaleX: 1, transition: { duration: 0.9, ease: easeOut } },
-}
-
-const number: Variants = {
-  hidden: { scale: 0, rotate: -40 },
-  visible: { scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 320, damping: 18, delay: 0.15 } },
-}
-
+/**
+ * Scroll driven timeline: the scroll range is split into one segment per
+ * step. Each step fades in at the start of its segment and its rule fills
+ * across the segment, so the steps play one after another as you scroll.
+ */
 export function Steps() {
+  const timelineRef = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 0.85', 'end 0.5'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 })
+
   return (
     <section className="section" aria-labelledby="steps-title">
       <div className="container section-stack section-stack--tight">
         <AnimatedHeading id="steps-title" className="display-lg" lines={[['From hello'], ['to a real plan.']]} />
-        <Stagger className="steps" stagger={0.12} amount={0.3}>
+        <div className="steps" ref={timelineRef}>
           {steps.map((item, index) => (
-            <motion.div className="step" key={item.title} variants={step}>
-              <motion.span className="step__rule" variants={rule} aria-hidden="true" />
-              <motion.span className="step__number" variants={number}>
-                {index + 1}
-              </motion.span>
-              <h3 className="step__title">{item.title}</h3>
-              <p className="step__body">{item.body}</p>
-            </motion.div>
+            <Step key={item.title} index={index} progress={progress} reduce={!!reduce} {...item} />
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
+  )
+}
+
+function Step({
+  index,
+  title,
+  body,
+  progress,
+  reduce,
+}: {
+  index: number
+  title: string
+  body: string
+  progress: MotionValue<number>
+  reduce: boolean
+}) {
+  const start = index / steps.length
+  const end = (index + 1) / steps.length
+  const reveal = start + (end - start) * 0.4
+
+  const fill = useTransform(progress, [start, end], reduce ? [1, 1] : [0, 1])
+  const opacity = useTransform(progress, [start, reveal], reduce ? [1, 1] : [0.12, 1])
+  const y = useTransform(progress, [start, reveal], reduce ? [0, 0] : [28, 0])
+  const numberScale = useTransform(progress, [start, reveal], reduce ? [1, 1] : [0.5, 1])
+  const numberColor = useTransform(progress, [start, reveal], reduce ? ['#f7c95c', '#f7c95c'] : ['#efebe3', '#f7c95c'])
+
+  return (
+    <div className="step">
+      <span className="step__track" aria-hidden="true">
+        <motion.span className="step__rule" style={{ scaleX: fill }} />
+      </span>
+      <motion.div className="step__content" style={{ opacity, y }}>
+        <motion.span className="step__number" style={{ scale: numberScale, backgroundColor: numberColor }}>
+          {index + 1}
+        </motion.span>
+        <h3 className="step__title">{title}</h3>
+        <p className="step__body">{body}</p>
+      </motion.div>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import highlightCta from '../assets/figma/highlight-cta.svg'
 import phoneFeed from '../assets/figma/phone-feed.webp'
 import phonePlan from '../assets/figma/phone-plan.webp'
@@ -18,12 +18,24 @@ const H = 663
 export function FinalCta() {
   const visualRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: visualRef, offset: ['start end', 'end end'] })
+  const { scrollYProgress: rawProgress } = useScroll({ target: visualRef, offset: ['start end', 'end end'] })
+  // Read scroll through a spring: smoother, and keeps the mapping in JS (the
+  // accelerated scroll timeline path mis-maps these offsets for opacity).
+  const scrollYProgress = useSpring(rawProgress, { stiffness: 120, damping: 26, mass: 0.4 })
   const rise = (from: number) => (reduce ? ['0%', '0%'] : [`${from}%`, '0%'])
   const frontY = useTransform(scrollYProgress, [0, 1], rise(34))
   const leftY = useTransform(scrollYProgress, [0, 1], rise(46))
   const rightY = useTransform(scrollYProgress, [0, 1], rise(52))
   const shadowOpacity = useTransform(scrollYProgress, [0.4, 1], reduce ? [1, 1] : [0, 1])
+  // Phones fade in one after another: front first, then left, then right.
+  const fadeTo = reduce ? [1, 1] : [0, 1]
+  const settleTo = reduce ? [1, 1] : [0.92, 1]
+  const frontOpacity = useTransform(scrollYProgress, [0.02, 0.32], fadeTo)
+  const leftOpacity = useTransform(scrollYProgress, [0.3, 0.62], fadeTo)
+  const rightOpacity = useTransform(scrollYProgress, [0.42, 0.74], fadeTo)
+  const frontScale = useTransform(scrollYProgress, [0.02, 0.6], settleTo)
+  const leftScale = useTransform(scrollYProgress, [0.3, 0.85], settleTo)
+  const rightScale = useTransform(scrollYProgress, [0.42, 0.95], settleTo)
 
   return (
     <section className="final-cta" aria-labelledby="final-cta-title">
@@ -70,21 +82,21 @@ export function FinalCta() {
               src={phonePlan}
               alt="Beetles plans feed"
               loading="lazy"
-              style={{ ...box(11.39, 125.89, 238.605, 486.002, W, H), y: leftY }}
+              style={{ ...box(11.39, 125.89, 238.605, 486.002, W, H), y: leftY, opacity: leftOpacity, scale: leftScale }}
             />
             <motion.img
               className="final-cta__phone"
               src={phoneSearch}
               alt="Beetles Search Partners card"
               loading="lazy"
-              style={{ ...box(421.6, 125.34, 239.286, 487.687, W, H), y: rightY }}
+              style={{ ...box(421.6, 125.34, 239.286, 487.687, W, H), y: rightY, opacity: rightOpacity, scale: rightScale }}
             />
             <motion.img
               className="final-cta__phone"
               src={phoneFeed}
               alt="Beetles home feed with today's question"
               loading="lazy"
-              style={{ ...box(188.01, 45.58, 296.259, 603.912, W, H), y: frontY }}
+              style={{ ...box(188.01, 45.58, 296.259, 603.912, W, H), y: frontY, opacity: frontOpacity, scale: frontScale }}
             />
           </div>
         </div>
