@@ -1686,11 +1686,29 @@ a.btn:active {
   .button-row {
     flex-direction: column;
     align-items: stretch;
-    width: 100%;
+    gap: 10px;
+    width: 70%;
+    min-width: 236px;
   }
 
   .button-row .btn {
     justify-content: center;
+  }
+
+  .button-row .btn-lg {
+    gap: 10px;
+    padding: 11px 18px 11px 16px;
+    font-size: 15px;
+  }
+
+  .button-row .btn-lg > img {
+    width: 22px;
+    height: auto;
+  }
+
+  .button-row .gplay-icon,
+  .button-row .google-icon {
+    zoom: 0.68;
   }
 
   .tile,
