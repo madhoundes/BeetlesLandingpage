@@ -1,5 +1,6 @@
 import { FinalCta } from '../sections/FinalCta'
 import { Hero } from '../sections/Hero'
+import { MutualMatch } from '../sections/MutualMatch'
 import { Premium } from '../sections/Premium'
 import { RealLife } from '../sections/RealLife'
 import { SmallPosts } from '../sections/SmallPosts'
@@ -13,6 +14,7 @@ export function LandingPage() {
       <Hero />
       <WordBand />
       <TwoWays />
+      <MutualMatch />
       <SmallPosts />
       <RealLife />
       <Steps />

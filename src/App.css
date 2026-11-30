@@ -770,6 +770,415 @@ a.btn:active {
   color: var(--text);
 }
 
+/* ---------- Mutual match ---------- */
+
+.mutual {
+  padding-bottom: clamp(110px, 9vw, 128px);
+  background: #fff;
+}
+
+.mutual__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: min(690px, 58%);
+}
+
+.mutual__heading .display-lg {
+  width: auto;
+}
+
+.mutual__note.section-heading__note {
+  width: min(410px, 36%);
+}
+
+.mutual__wrap {
+  position: relative;
+}
+
+.mutual__banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-left: 56px;
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--butter);
+  isolation: isolate;
+}
+
+.mutual__steps {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 380px;
+  padding-bottom: 46px;
+}
+
+.mutual-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 22px;
+}
+
+.mutual-step + .mutual-step {
+  border-top: 1px solid #eed99a;
+}
+
+.mutual-step__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--honey);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.mutual-step__num.is-final {
+  background: var(--coral);
+  color: #fff;
+}
+
+.mutual-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mutual-step__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.mutual-step__body {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.mutual__stage {
+  --s: 1;
+  --stage-crop: 0;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 730px;
+  margin-left: auto;
+}
+
+.mutual__stage-inner {
+  position: absolute;
+  left: calc(var(--stage-crop) * var(--s) * -1px);
+  top: 0;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+
+.mutual__glow {
+  position: absolute;
+  left: -172.3px;
+  top: -204.3px;
+  width: 1209.54px;
+  height: 1209.54px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.mutual__layers {
+  position: absolute;
+  inset: 0;
+}
+
+.mutual-card-anchor {
+  position: absolute;
+  left: 30px;
+  top: 161px;
+  width: 344.673px;
+  height: 305.875px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mystery-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 330px;
+  padding: 24px;
+  border-radius: 28px;
+  background: #fff;
+  rotate: -3deg;
+  filter: drop-shadow(0 16px 18px rgb(92 69 15 / 14%));
+}
+
+.mystery-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.mystery-card__lock {
+  display: flex;
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--butter);
+}
+
+.mystery-card__lock img,
+.mystery-card__cta img {
+  width: 18px;
+  height: 18px;
+}
+
+.mystery-card__titles {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.mystery-card__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mystery-card__sub {
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.mystery-card__faces {
+  display: flex;
+  align-items: center;
+}
+
+.face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-right: -14px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--stone);
+  flex: none;
+}
+
+.face__blur {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  filter: blur(4.5px);
+}
+
+.face__blur img {
+  position: absolute;
+  max-width: none;
+}
+
+.face--question {
+  margin-right: 0;
+  background: var(--ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.mystery-card__body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.mystery-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--honey);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.mystery-card__cta img {
+  width: 16px;
+  height: 16px;
+}
+
+.spark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spark__line {
+  position: relative;
+  flex: none;
+}
+
+.spark__line img {
+  position: absolute;
+  max-width: none;
+}
+
+.mutual__arrow {
+  position: absolute;
+  left: 220px;
+  top: 369px;
+  width: 180px;
+  height: 140px;
+  max-width: none;
+}
+
+.mutual__phone-shadow {
+  position: absolute;
+  left: 319px;
+  top: 600px;
+  width: 467px;
+  height: 62px;
+  max-width: none;
+}
+
+.mutual__phone {
+  position: absolute;
+  left: 400px;
+  top: 60px;
+  width: 280px;
+  height: 571px;
+  max-width: none;
+  object-fit: cover;
+}
+
+.chat-float-anchor {
+  position: absolute;
+  left: 147.48px;
+  top: 500.08px;
+  width: 281.954px;
+  height: 105.904px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-float {
+  display: flex;
+  align-items: center;
+  gap: 14.962px;
+  padding: 17.456px 22.443px;
+  border-radius: 24.937px;
+  background: #fff;
+  box-shadow: 0 21.229px 45.474px -7.481px rgb(92 69 15 / 14%);
+  rotate: -4.41deg;
+  white-space: nowrap;
+}
+
+.chat-float__icon {
+  display: flex;
+  padding: 11.222px;
+  border-radius: 999px;
+  background: var(--coral);
+}
+
+.chat-float__icon img {
+  width: 19.95px;
+  height: 19.95px;
+}
+
+.chat-float__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.chat-float__title {
+  font-size: 18.703px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chat-float__sub {
+  font-size: 14.962px;
+  color: var(--subtle);
+}
+
+/* Floating 3D props (calendar and coffee), positioned on the banner edges. */
+.prop {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.prop__body {
+  position: relative;
+  z-index: 1;
+}
+
+.prop__body img {
+  width: 100%;
+  height: auto;
+}
+
+.prop__shadow {
+  position: absolute;
+  max-width: none;
+}
+
+.prop--calendar {
+  left: 41.6px;
+  top: -51.9px;
+  width: 165.2px;
+}
+
+.prop--calendar .prop__shadow {
+  left: 2.3%;
+  top: 100.06%;
+  width: 92.55%;
+}
+
+.prop--coffee {
+  left: 154.6px;
+  top: 447px;
+  width: 270.6px;
+}
+
+.prop--coffee .prop__shadow {
+  left: -19.07%;
+  top: 79.18%;
+  width: 133.37%;
+}
+
 /* ---------- Small posts ---------- */
 
 .posts-grid__voice {
@@ -1773,5 +2182,67 @@ a.btn:active {
 
   .btn-sm {
     padding: 9px 16px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .mutual__banner {
+    padding-left: 40px;
+    gap: 24px;
+  }
+
+  .mutual__steps {
+    width: 320px;
+  }
+
+  .prop--calendar {
+    left: 26px;
+  }
+
+  .prop--coffee {
+    left: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mutual__heading,
+  .mutual__note.section-heading__note {
+    width: auto;
+    max-width: 560px;
+  }
+
+  .mutual__banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 88px 16px 64px;
+    border-radius: 28px;
+  }
+
+  .mutual__steps {
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .mutual__stage {
+    --stage-crop: 26;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    aspect-ratio: 678 / 668 !important;
+  }
+
+  .prop--calendar {
+    left: auto;
+    right: 4px;
+    top: -30px;
+    width: 104px;
+  }
+
+  .prop--coffee {
+    left: -6px;
+    top: auto;
+    bottom: -74px;
+    width: 140px;
   }
 }
