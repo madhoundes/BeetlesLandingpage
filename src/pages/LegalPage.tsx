@@ -46,7 +46,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   }, [page.title])
 
   return (
-    <main className="legal" id="top">
+    <main className="legal" id="top" tabIndex={-1}>
       <div className="container legal__inner">
         <Stagger className="legal__hero" stagger={0.08}>
           <motion.div variants={fadeUp}>

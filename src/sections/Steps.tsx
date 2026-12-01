@@ -1,5 +1,13 @@
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { useRef, useState } from 'react'
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react'
 import { AnimatedHeading } from '../components/motion'
 
 const steps = [
@@ -24,7 +32,7 @@ export function Steps() {
     <section className="section" aria-labelledby="steps-title">
       <div className="container section-stack section-stack--tight">
         <AnimatedHeading id="steps-title" className="display-lg" lines={[['From hello'], ['to a real plan.']]} />
-        <div className="steps" ref={timelineRef}>
+        <div className="steps" ref={timelineRef} role="list">
           {steps.map((item, index) => (
             <Step key={item.title} index={index} progress={progress} reduce={!!reduce} {...item} />
           ))}
@@ -49,21 +57,32 @@ function Step({
 }) {
   const start = index / steps.length
   const end = (index + 1) / steps.length
-  const reveal = start + (end - start) * 0.4
 
+  // The rule fill is scrubbed by the scroll. The text itself snaps fully in
+  // (or out) once its turn is reached, so it never rests half transparent
+  // and always keeps full contrast.
   const fill = useTransform(progress, [start, end], reduce ? [1, 1] : [0, 1])
-  const opacity = useTransform(progress, [start, reveal], reduce ? [1, 1] : [0.12, 1])
-  const y = useTransform(progress, [start, reveal], reduce ? [0, 0] : [28, 0])
-  const numberScale = useTransform(progress, [start, reveal], reduce ? [1, 1] : [0.5, 1])
-  const numberColor = useTransform(progress, [start, reveal], reduce ? ['#f7c95c', '#f7c95c'] : ['#efebe3', '#f7c95c'])
+  const [shown, setShown] = useState(false)
+  useMotionValueEvent(progress, 'change', (value) => setShown(value > start + 0.01))
+  const visible = reduce || shown
 
   return (
-    <div className="step">
+    <div className="step" role="listitem">
       <span className="step__track" aria-hidden="true">
         <motion.span className="step__rule" style={{ scaleX: fill }} />
       </span>
-      <motion.div className="step__content" style={{ opacity, y }}>
-        <motion.span className="step__number" style={{ scale: numberScale, backgroundColor: numberColor }}>
+      <motion.div
+        className="step__content"
+        initial={false}
+        animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <motion.span
+          className="step__number"
+          initial={false}
+          animate={visible ? { scale: 1, backgroundColor: '#f7c95c' } : { scale: 0.5, backgroundColor: '#efebe3' }}
+          transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+        >
           {index + 1}
         </motion.span>
         <h3 className="step__title">{title}</h3>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import wordmark from '../assets/figma/wordmark-oversized.svg'
 import { APP_STORE_URL, legalLinks, productLinks } from '../lib/links'
 import { Stagger } from './motion'
+import { openCookiePreferences } from '../lib/consent'
 import { fadeUp } from '../lib/motion'
 
 export function SiteFooter({ onLanding }: { onLanding: boolean }) {
@@ -35,6 +36,9 @@ export function SiteFooter({ onLanding }: { onLanding: boolean }) {
                 {link.label}
               </a>
             ))}
+            <button type="button" className="footer-col__button" onClick={openCookiePreferences}>
+              Cookie settings
+            </button>
           </motion.nav>
         </Stagger>
 
@@ -42,6 +46,7 @@ export function SiteFooter({ onLanding }: { onLanding: boolean }) {
           <p>© {year} Beetles. All rights reserved.</p>
           <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
             App Store
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
 

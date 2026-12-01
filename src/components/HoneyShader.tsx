@@ -222,8 +222,15 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   return shader
 }
 
-export function HoneyShader({ className = '' }: { className?: string }) {
+export function HoneyShader({ className = '', paused = false }: { className?: string; paused?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const pausedRef = useRef(paused)
+  const controlRef = useRef<{ setPaused: (value: boolean) => void } | null>(null)
+
+  useEffect(() => {
+    pausedRef.current = paused
+    controlRef.current?.setPaused(paused)
+  }, [paused])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -272,6 +279,11 @@ export function HoneyShader({ className = '' }: { className?: string }) {
     let lastDraw = 0
     let inView = false
     let lost = false
+    // Pausing freezes the clock so the gradient resumes from the same frame.
+    let isPaused = pausedRef.current
+    let pauseStart = isPaused ? startedAt : 0
+    let pausedTotal = 0
+    const elapsed = (now: number) => ((isPaused ? pauseStart : now) - startedAt - pausedTotal) / 1000
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -289,7 +301,7 @@ export function HoneyShader({ className = '' }: { className?: string }) {
       if (lost) return
       resize()
       // Wrap the clock (about an hour) so noise inputs never lose float precision.
-      const seconds = reducedMotion.matches ? 0 : ((now - startedAt) / 1000) % 3600
+      const seconds = reducedMotion.matches ? 0 : elapsed(now) % 3600
       gl.uniform2f(uResolution, canvas.width, canvas.height)
       gl.uniform1f(uTime, (seconds + timeOffset) * MORPH_SPEED)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -298,7 +310,7 @@ export function HoneyShader({ className = '' }: { className?: string }) {
 
     const tick = (now: number) => {
       frame = 0
-      if (!inView || document.hidden || lost) return
+      if (!inView || document.hidden || lost || isPaused) return
       if (now - lastDraw >= FRAME_INTERVAL) {
         lastDraw = now
         draw(now)
@@ -312,6 +324,22 @@ export function HoneyShader({ className = '' }: { className?: string }) {
     const stop = () => {
       if (frame) cancelAnimationFrame(frame)
       frame = 0
+    }
+
+    controlRef.current = {
+      setPaused(value: boolean) {
+        if (value === isPaused) return
+        const now = performance.now()
+        if (value) {
+          pauseStart = now
+          isPaused = true
+          stop()
+        } else {
+          pausedTotal += now - pauseStart
+          isPaused = false
+          if (inView) start()
+        }
+      },
     }
 
     const intersection = new IntersectionObserver(

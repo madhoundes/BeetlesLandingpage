@@ -30,6 +30,34 @@ All App Store buttons link to the live listing: https://apps.apple.com/ca/app/be
 
 Motion helpers live in `src/lib/motion.ts` (variants, `useParallax`) and `src/components/motion.tsx` (`Stagger`, `AnimatedHeading`, `Parallax`). The app is wrapped in `MotionConfig reducedMotion="user"`, and every scroll linked effect is disabled when the visitor prefers reduced motion.
 
+## Accessibility (WCAG 2.2 AA)
+
+- Skip link, landmarks, one `h1` per page and a consistent `h2`/`h3` outline; step sequences are lists.
+- Visible 3px ink focus ring on every control; the sticky nav never hides the focused element.
+- Text colours: `--subtle-text` (#706a5d) and `--coral-text` (#c2412a) are used for small text so it meets 4.5:1;
+  `--subtle` (#8e8676) is only for large muted headings (3:1).
+- Motion: everything respects `prefers-reduced-motion`. The word band and the shader banner have pause buttons
+  (WCAG 2.2.2); other decorative loops stop within 5 seconds.
+- External links announce "(opens in a new tab)" to screen readers.
+- Checked with axe-core (0 violations on every route, desktop and mobile), Lighthouse (Accessibility 100),
+  keyboard-only navigation, 320px reflow and WCAG text-spacing overrides. Manual screen reader testing is still recommended.
+
+## Cookie consent
+
+`src/lib/consent.ts` configures [vanilla-cookieconsent](https://github.com/orestbida/cookieconsent) (MIT).
+
+| Category | Default | What it covers |
+| --- | --- | --- |
+| Strictly necessary | Always on | `beetles_consent` cookie that stores the choice (6 months) |
+| Analytics | Off | Google Analytics, only if `VITE_GA_MEASUREMENT_ID` is set at build time (not set today) |
+| Marketing | Off | Nothing in use today |
+
+- The banner offers Accept all, Reject non-essential (equal weight) and Manage preferences, and links to `/cookies` and `/privacy`.
+- "Cookie settings" in the footer reopens the preferences at any time; withdrawing analytics disables it and clears `_ga` cookies.
+- To gate another third-party script, add it as `<script type="text/plain" data-category="analytics" src="...">` and the CMP runs it only after consent.
+- Fonts are self-hosted (`@fontsource-variable`), so no request goes to Google Fonts.
+- Bump `revision` in `consent.ts` whenever categories or services change, so visitors are asked again.
+
 ## Legal pages
 
 | Route | Source |

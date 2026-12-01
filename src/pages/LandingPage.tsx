@@ -10,7 +10,7 @@ import { WordBand } from '../sections/WordBand'
 
 export function LandingPage() {
   return (
-    <main id="top">
+    <main id="top" tabIndex={-1}>
       <Hero />
       <WordBand />
       <TwoWays />

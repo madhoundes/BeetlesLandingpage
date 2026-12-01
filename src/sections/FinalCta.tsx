@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import highlightCta from '../assets/figma/highlight-cta.svg'
 import phoneFeed from '../assets/figma/phone-feed.webp'
@@ -8,6 +8,7 @@ import shadowCtaA from '../assets/figma/shadow-cta-a.svg'
 import shadowCtaB from '../assets/figma/shadow-cta-b.svg'
 import { AndroidSoonButton, AppStoreButton } from '../components/brand'
 import { HoneyShader } from '../components/HoneyShader'
+import { PauseButton } from '../components/PauseButton'
 import { AnimatedHeading, Stagger } from '../components/motion'
 import { fadeUp } from '../lib/motion'
 import { box } from '../lib/layout'
@@ -18,6 +19,7 @@ const H = 663
 export function FinalCta() {
   const visualRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const [shaderPaused, setShaderPaused] = useState(false)
   const { scrollYProgress: rawProgress } = useScroll({ target: visualRef, offset: ['start end', 'end end'] })
   // Read scroll through a spring: smoother, and keeps the mapping in JS (the
   // accelerated scroll timeline path mis-maps these offsets for opacity).
@@ -39,7 +41,15 @@ export function FinalCta() {
 
   return (
     <section className="final-cta" aria-labelledby="final-cta-title">
-      <HoneyShader />
+      <HoneyShader paused={shaderPaused} />
+      {!reduce && (
+        <PauseButton
+          className="final-cta__pause"
+          paused={shaderPaused}
+          onToggle={() => setShaderPaused((value) => !value)}
+          what="background animation"
+        />
+      )}
       <img className="final-cta__glow" src={highlightCta} alt="" />
       <div className="final-cta__row">
         <Stagger className="final-cta__copy" stagger={0.1} amount={0.4}>

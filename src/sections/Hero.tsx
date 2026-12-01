@@ -56,7 +56,7 @@ export function Hero() {
       ? undefined
       : {
           y: [0, -amplitude, 0],
-          transition: { duration, repeat: Infinity, ease: 'easeInOut' as const },
+          transition: { duration: Math.min(duration, 4.5), delay: 1.4, ease: 'easeInOut' as const },
         }
 
   return (
@@ -176,7 +176,7 @@ export function Hero() {
                       className="wave__bar"
                       style={{ height }}
                       animate={reduce ? undefined : { scaleY: [1, 0.55, 1] }}
-                      transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut', delay: index * 0.08 }}
+                      transition={{ duration: 1.1, repeat: 3, ease: 'easeInOut', delay: index * 0.08 }}
                     />
                   ))}
                 </span>

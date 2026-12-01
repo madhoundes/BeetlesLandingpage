@@ -9,13 +9,15 @@ type StaggerProps = {
   delay?: number
   amount?: number
   id?: string
+  role?: string
 }
 
 /** Reveals its direct motion children one after another when scrolled into view. */
-export function Stagger({ children, className, stagger = 0.09, delay = 0, amount = 0.25, id }: StaggerProps) {
+export function Stagger({ children, className, stagger = 0.09, delay = 0, amount = 0.25, id, role }: StaggerProps) {
   return (
     <motion.div
       id={id}
+      role={role}
       className={className}
       variants={staggerContainer(stagger, delay)}
       initial="hidden"

@@ -37,6 +37,7 @@ export function GetAppButton() {
   return (
     <a className="btn btn-honey btn-sm" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
       <span>Get the app</span>
+      <span className="sr-only"> (opens in a new tab)</span>
       <img src={appleSmall} alt="" width={17.652} height={21.686} />
     </a>
   )
@@ -49,17 +50,17 @@ export function AppStoreButton() {
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Download Beetles on the App Store"
     >
       <img src={apple} alt="" width={31.652} height={38.885} />
       <span>Available on App Store</span>
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
 }
 
 export function AndroidSoonButton({ icon = 'play' }: { icon?: 'play' | 'google' }) {
   return (
-    <span className="btn btn-ghost btn-lg is-soon" aria-disabled="true">
+    <span className="btn btn-ghost btn-lg is-soon">
       {icon === 'play' ? <GooglePlayIcon /> : <GoogleIcon />}
       <span>Android, coming soon</span>
     </span>

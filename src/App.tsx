@@ -29,6 +29,9 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-shell">
+        <a className="skip-link" href="#top">
+          Skip to main content
+        </a>
         <SiteNav onLanding={onLanding} />
         {legalDoc ? (
           <Suspense fallback={<main className="legal" />}>

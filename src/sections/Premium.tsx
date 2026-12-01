@@ -75,6 +75,7 @@ export function Premium() {
             <a className="btn btn-coral btn-lg" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
               <img src={iconDownload} alt="" width={18} height={18} />
               <span>Get Premium in the app</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </motion.div>
           <motion.p className="fine-print fine-print--warm" variants={fadeUp}>

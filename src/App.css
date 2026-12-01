@@ -72,7 +72,7 @@
 .fine-print {
   font-size: 13px;
   line-height: 1.5;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 .fine-print--warm {
@@ -507,7 +507,7 @@ a.btn:active {
 
 .float-plan__meta {
   font-size: 12px;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 .date-chip {
@@ -527,7 +527,7 @@ a.btn:active {
   font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
-  color: var(--coral);
+  color: var(--coral-text);
 }
 
 .date-chip__num {
@@ -559,7 +559,7 @@ a.btn:active {
 .float-match__label {
   font-size: 12px;
   line-height: 1.5;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 .meter {
@@ -963,7 +963,7 @@ a.btn:active {
 
 .mystery-card__sub {
   font-size: 13px;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 .mystery-card__faces {
@@ -1130,7 +1130,7 @@ a.btn:active {
 
 .chat-float__sub {
   font-size: 14.962px;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 /* Floating 3D props (calendar and coffee), positioned on the banner edges. */
@@ -1202,7 +1202,7 @@ a.btn:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 230px;
+  min-height: 230px;
   padding-inline: 24px;
   overflow: hidden;
   border-radius: 28px;
@@ -1306,16 +1306,13 @@ a.btn:active {
 }
 
 .plan-row__title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-size: 16px;
   font-weight: 600;
 }
 
 .plan-row__meta {
   font-size: 13px;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 .plan-row__action {
@@ -1443,7 +1440,7 @@ a.btn:active {
 
 .compare-table thead th:first-child {
   font-weight: 500;
-  color: var(--subtle);
+  color: var(--subtle-text);
   text-align: left;
 }
 
@@ -1651,6 +1648,48 @@ a.btn:active {
   object-fit: cover;
 }
 
+/* ---------- Pause controls (WCAG 2.2.2) ---------- */
+
+.pause-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s ease;
+}
+
+.pause-button:hover {
+  transform: scale(1.06);
+}
+
+.word-band {
+  position: relative;
+}
+
+.word-band__pause {
+  position: absolute;
+  top: 50%;
+  right: clamp(12px, 2vw, 24px);
+  translate: 0 -50%;
+  box-shadow: 0 0 0 6px var(--honey);
+}
+
+.final-cta__pause {
+  position: absolute;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
+  z-index: 2;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -1706,8 +1745,22 @@ a.btn:active {
   transition: color 0.2s ease;
 }
 
-.footer-col a:hover {
+.footer-col a:hover,
+.footer-col__button:hover {
   color: var(--coral);
+}
+
+.footer-col__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .footer-legal-row {
@@ -1719,7 +1772,7 @@ a.btn:active {
   border-block: 1px solid var(--line-soft);
   font-size: 13px;
   line-height: 1.5;
-  color: var(--subtle);
+  color: var(--subtle-text);
 }
 
 .footer-legal-row a {

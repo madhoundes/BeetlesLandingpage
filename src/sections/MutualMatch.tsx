@@ -91,12 +91,12 @@ export function MutualMatch() {
 
         <div className="mutual__wrap" ref={wrapRef}>
           <div className="mutual__banner">
-            <Stagger className="mutual__steps" stagger={0.14} amount={0.4}>
+            <Stagger className="mutual__steps" stagger={0.14} amount={0.4} role="list">
               {steps.map((step, index) => (
-                <motion.div className="mutual-step" key={step.title} variants={fadeUp}>
+                <motion.div className="mutual-step" key={step.title} variants={fadeUp} role="listitem">
                   <span className={`mutual-step__num ${index === steps.length - 1 ? 'is-final' : ''}`}>{index + 1}</span>
                   <span className="mutual-step__text">
-                    <span className="mutual-step__title">{step.title}</span>
+                    <h3 className="mutual-step__title">{step.title}</h3>
                     <span className="mutual-step__body">{step.body}</span>
                   </span>
                 </motion.div>
@@ -232,7 +232,7 @@ function FloatingProp({
       <motion.div className="prop__body" style={{ y, rotate }}>
         <motion.div
           animate={bob > 0 ? { y: [0, -bob, 0] } : undefined}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 4.5, delay: 0.8, ease: 'easeInOut' }}
         >
           <motion.img
             src={src}
