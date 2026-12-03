@@ -3,7 +3,7 @@ import highlightPrice from '../assets/figma/highlight-price.svg'
 import iconCheck from '../assets/figma/icon-check.svg'
 import iconDownload from '../assets/figma/icon-download.svg'
 import iconMinus from '../assets/figma/icon-minus.svg'
-import { Pill } from '../components/brand'
+import { Pill, NewTabNote } from '../components/brand'
 import { AnimatedHeading, Stagger } from '../components/motion'
 import { easeOut, fadeUp } from '../lib/motion'
 import { APP_STORE_URL } from '../lib/links'
@@ -75,6 +75,7 @@ export function Premium() {
             <a className="btn btn-coral btn-lg" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
               <img src={iconDownload} alt="" width={18} height={18} />
               <span>Get Premium in the app</span>
+              <NewTabNote />
             </a>
           </motion.div>
           <motion.p className="fine-print fine-print--warm" variants={fadeUp}>

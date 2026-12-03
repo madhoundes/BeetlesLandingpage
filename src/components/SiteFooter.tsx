@@ -1,8 +1,12 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import wordmark from '../assets/figma/wordmark-oversized.svg'
 import { APP_STORE_URL, legalLinks, productLinks } from '../lib/links'
 import { Stagger } from './motion'
+import { MotionToggle } from './MotionToggle'
+import { NewTabNote } from './brand'
+import { openCookieSettings } from '../lib/consent'
 import { fadeUp } from '../lib/motion'
 
 export function SiteFooter({ onLanding }: { onLanding: boolean }) {
@@ -40,9 +44,16 @@ export function SiteFooter({ onLanding }: { onLanding: boolean }) {
 
         <div className="footer-legal-row">
           <p>© {year} Beetles. All rights reserved.</p>
-          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-            App Store
-          </a>
+          <div className="footer-legal-row__actions">
+            <button type="button" className="footer-link-button" onClick={openCookieSettings}>
+              Cookie settings
+            </button>
+            <MotionToggle className="footer-link-button" />
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+              App Store
+              <NewTabNote />
+            </a>
+          </div>
         </div>
 
         <div className="footer-wordmark" ref={wordmarkRef}>

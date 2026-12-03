@@ -1,5 +1,6 @@
 import { useRef, type CSSProperties } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import photoFirstDate from '../assets/figma/photo-first-date.webp'
 import photoPicnic from '../assets/figma/photo-picnic.webp'
 import { Pill } from '../components/brand'

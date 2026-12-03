@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform, type Variants } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import heroWoman from '../assets/figma/hero-woman.webp'
 import iconPlay from '../assets/figma/icon-play.svg'
 import softSun from '../assets/figma/soft-sun.svg'

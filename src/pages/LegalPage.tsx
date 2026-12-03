@@ -38,6 +38,9 @@ const docs: Record<LegalDoc, { title: string; path: string; intro: string; html?
   },
 }
 
+/** The Word export leaves one empty heading in the privacy policy. Keep its id as an anchor, drop the empty heading. */
+const withoutEmptyHeadings = (html: string) => html.replace(/<h([1-6])([^>]*)>\s*<\/h\1>/g, '<span$2></span>')
+
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   const page = docs[doc]
 
@@ -46,7 +49,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   }, [page.title])
 
   return (
-    <main className="legal" id="top">
+    <main className="legal" id="top" tabIndex={-1}>
       <div className="container legal__inner">
         <Stagger className="legal__hero" stagger={0.08}>
           <motion.div variants={fadeUp}>
@@ -76,7 +79,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          {page.html ? <div dangerouslySetInnerHTML={{ __html: page.html }} /> : page.content}
+          {page.html ? <div dangerouslySetInnerHTML={{ __html: withoutEmptyHeadings(page.html) }} /> : page.content}
         </motion.article>
       </div>
     </main>

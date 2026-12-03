@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import { AnimatedHeading } from '../components/motion'
 
 const steps = [

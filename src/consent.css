@@ -1,0 +1,72 @@
+/* Beetles theme for vanilla-cookieconsent. Colours come from index.css tokens. */
+#cc-main {
+  --cc-font-family: var(--font-body);
+  --cc-bg: #fffdf8;
+  --cc-primary-color: #1f1a12;
+  --cc-secondary-color: #5c5446;
+  --cc-btn-primary-bg: #1f1a12;
+  --cc-btn-primary-color: #fff1c4;
+  --cc-btn-primary-border-color: #1f1a12;
+  --cc-btn-primary-hover-bg: #3a3226;
+  --cc-btn-primary-hover-color: #fff1c4;
+  --cc-btn-primary-hover-border-color: #3a3226;
+  --cc-btn-secondary-bg: #fff1c4;
+  --cc-btn-secondary-color: #1f1a12;
+  --cc-btn-secondary-border-color: #1f1a12;
+  --cc-btn-secondary-hover-bg: #fadb8a;
+  --cc-btn-secondary-hover-color: #1f1a12;
+  --cc-btn-secondary-hover-border-color: #1f1a12;
+  --cc-separator-border-color: #e2dcd0;
+  --cc-toggle-on-bg: #1f1a12;
+  --cc-toggle-off-bg: #6f6859;
+  --cc-toggle-on-knob-bg: #f7c95c;
+  --cc-toggle-off-knob-bg: #fffdf8;
+  --cc-toggle-enabled-icon-color: #1f1a12;
+  --cc-toggle-disabled-icon-color: #1f1a12;
+  --cc-toggle-readonly-bg: #e2dcd0;
+  --cc-toggle-readonly-knob-bg: #fffdf8;
+  --cc-toggle-readonly-knob-icon-color: #6f6859;
+  --cc-section-category-border: #e2dcd0;
+  --cc-cookie-category-block-bg: #fff1c4;
+  --cc-cookie-category-block-border: #fff1c4;
+  --cc-cookie-category-block-hover-bg: #fadb8a;
+  --cc-cookie-category-block-hover-border: #fadb8a;
+  --cc-cookie-category-expanded-block-bg: #fffdf8;
+  --cc-cookie-category-expanded-block-hover-bg: #fff1c4;
+  --cc-overlay-bg: rgb(31 26 18 / 55%);
+  --cc-link-color: #1f1a12;
+  --cc-modal-border-radius: 20px;
+  --cc-btn-border-radius: 999px;
+}
+
+#cc-main .cm,
+#cc-main .pm {
+  box-shadow: 0 14px 32px -6px rgb(92 69 15 / 22%);
+}
+
+#cc-main a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Spare scroll room so content can always be scrolled clear of the open banner (WCAG 2.4.11). */
+html.show--consent body {
+  padding-bottom: min(380px, 55vh);
+}
+
+/* Short or zoomed screens (WCAG 1.4.10 Reflow): never let the banner grow taller than the viewport. */
+#cc-main .cm {
+  max-height: calc(100dvh - 16px);
+}
+
+#cc-main .cm .cm__body {
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import highlightCta from '../assets/figma/highlight-cta.svg'
 import phoneFeed from '../assets/figma/phone-feed.webp'
 import phonePlan from '../assets/figma/phone-plan.webp'

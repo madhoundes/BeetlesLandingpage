@@ -33,10 +33,16 @@ export function Logo({ className = '' }: { className?: string }) {
   )
 }
 
+/** Screen reader hint for links that open in a new tab. */
+export function NewTabNote() {
+  return <span className="sr-only"> (opens in a new tab)</span>
+}
+
 export function GetAppButton() {
   return (
     <a className="btn btn-honey btn-sm" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
       <span>Get the app</span>
+      <NewTabNote />
       <img src={appleSmall} alt="" width={17.652} height={21.686} />
     </a>
   )
@@ -49,10 +55,10 @@ export function AppStoreButton() {
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Download Beetles on the App Store"
     >
       <img src={apple} alt="" width={31.652} height={38.885} />
       <span>Available on App Store</span>
+      <NewTabNote />
     </a>
   )
 }

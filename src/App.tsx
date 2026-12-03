@@ -3,6 +3,8 @@ import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'motion/react'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteNav } from './components/SiteNav'
+import { SkipLinks } from './components/SkipLinks'
+import { useMotionPaused } from './lib/motionPreference'
 import { LandingPage } from './pages/LandingPage'
 import type { LegalDoc } from './pages/LegalPage'
 
@@ -25,13 +27,15 @@ function resolveRoute(pathname: string): LegalDoc | null {
 function App() {
   const legalDoc = resolveRoute(window.location.pathname)
   const onLanding = legalDoc === null
+  const motionPaused = useMotionPaused()
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
       <div className="site-shell">
+        <SkipLinks />
         <SiteNav onLanding={onLanding} />
         {legalDoc ? (
-          <Suspense fallback={<main className="legal" />}>
+          <Suspense fallback={<main className="legal" tabIndex={-1} />}>
             <LegalPage doc={legalDoc} />
           </Suspense>
         ) : (

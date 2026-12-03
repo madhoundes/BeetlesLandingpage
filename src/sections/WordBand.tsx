@@ -3,12 +3,12 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
 } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import dot from '../assets/figma/dot.svg'
 import { wrap } from '../lib/layout'
 

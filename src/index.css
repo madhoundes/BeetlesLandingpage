@@ -3,7 +3,9 @@
   --bg: #fffdf8;
   --ink: #1f1a12;
   --text: #5c5446;
-  --subtle: #8e8676;
+  --subtle: #8e8676; /* large muted headings only (3:1) */
+  --subtle-text: #6f6859; /* small text, passes AA on every surface */
+  --coral-text: #b83b24; /* small coral text on butter */
   --honey: #f7c95c;
   --butter: #fff1c4;
   --stone: #efebe3;
@@ -14,8 +16,8 @@
   --shadow-float: 0 14px 32px -6px rgb(92 69 15 / 12%);
   --shadow-float-strong: 0 14px 32px -6px rgb(92 69 15 / 12%), 0 14px 32px -6px rgb(92 69 15 / 12%);
 
-  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --page-pad: clamp(20px, 8.333vw, 120px);
   --content: 1200px;
@@ -72,7 +74,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(200 67 43 / 55%);
+  outline: 3px solid var(--coral);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -86,4 +88,8 @@ a {
   html {
     scroll-behavior: auto;
   }
+}
+
+html[data-motion-paused] {
+  scroll-behavior: auto;
 }

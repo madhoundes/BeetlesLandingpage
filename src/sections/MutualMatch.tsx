@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { useReducedMotion } from '../lib/motionPreference'
 import calendar3d from '../assets/figma/calendar-3d.webp'
 import calendarShadow from '../assets/figma/calendar-3d-shadow.webp'
 import coffee3d from '../assets/figma/coffee-3d.webp'

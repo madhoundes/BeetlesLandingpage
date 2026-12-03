@@ -1,5 +1,6 @@
 import type { RefObject } from 'react'
-import { useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from 'motion/react'
+import { useScroll, useTransform, type MotionValue, type Variants } from 'motion/react'
+import { useReducedMotion } from './motionPreference'
 
 export const easeOut = [0.22, 1, 0.36, 1] as const
 

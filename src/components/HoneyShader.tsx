@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isMotionPaused, subscribeMotionPaused } from '../lib/motionPreference'
 
 /*
  * Honey mesh gradient, a WebGL2 port of the core of Figma's first party
@@ -265,6 +266,8 @@ export function HoneyShader({ className = '' }: { className?: string }) {
     gl.uniform1fv(gl.getUniformLocation(program, 'uStops'), new Float32Array(STOPS))
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // Still frame when the OS asks for reduced motion or the visitor paused animations.
+    const isReduced = () => reducedMotion.matches || isMotionPaused()
     const startedAt = performance.now()
     // Start a little into the loop so the first frame already has shape.
     const timeOffset = 18
@@ -289,7 +292,7 @@ export function HoneyShader({ className = '' }: { className?: string }) {
       if (lost) return
       resize()
       // Wrap the clock (about an hour) so noise inputs never lose float precision.
-      const seconds = reducedMotion.matches ? 0 : ((now - startedAt) / 1000) % 3600
+      const seconds = isReduced() ? 0 : ((now - startedAt) / 1000) % 3600
       gl.uniform2f(uResolution, canvas.width, canvas.height)
       gl.uniform1f(uTime, (seconds + timeOffset) * MORPH_SPEED)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -303,7 +306,7 @@ export function HoneyShader({ className = '' }: { className?: string }) {
         lastDraw = now
         draw(now)
       }
-      if (!reducedMotion.matches) frame = requestAnimationFrame(tick)
+      if (!isReduced()) frame = requestAnimationFrame(tick)
     }
 
     const start = () => {
@@ -325,12 +328,12 @@ export function HoneyShader({ className = '' }: { className?: string }) {
     intersection.observe(canvas)
 
     const resizeObserver = new ResizeObserver(() => {
-      if (reducedMotion.matches || !frame) draw(performance.now())
+      if (isReduced() || !frame) draw(performance.now())
     })
     resizeObserver.observe(canvas)
 
     const onVisibility = () => (document.hidden ? stop() : inView && start())
-    const onMotionChange = () => (reducedMotion.matches ? draw(performance.now()) : inView && start())
+    const onMotionChange = () => (isReduced() ? draw(performance.now()) : inView && start())
     const onLost = (event: Event) => {
       event.preventDefault()
       lost = true
@@ -340,6 +343,7 @@ export function HoneyShader({ className = '' }: { className?: string }) {
 
     document.addEventListener('visibilitychange', onVisibility)
     reducedMotion.addEventListener('change', onMotionChange)
+    const unsubscribePaused = subscribeMotionPaused(onMotionChange)
     canvas.addEventListener('webglcontextlost', onLost)
 
     return () => {
@@ -348,6 +352,7 @@ export function HoneyShader({ className = '' }: { className?: string }) {
       resizeObserver.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       reducedMotion.removeEventListener('change', onMotionChange)
+      unsubscribePaused()
       canvas.removeEventListener('webglcontextlost', onLost)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)

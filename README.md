@@ -54,6 +54,22 @@ src/
   App.tsx           routing by pathname
 ```
 
+## Accessibility and cookie consent
+
+The site targets WCAG 2.2 AA. Automated checks (axe-core, Lighthouse) are not a certification; see the manual review list in the pull request.
+
+- **Skip links and pause control:** first stops in the tab order are "Skip to main content" and "Pause animations" (`src/components/SkipLinks.tsx`). The pause switch (`src/lib/motionPreference.ts`) stops the word band, shader, floating cards and scroll effects. It is in memory only. The OS "reduce motion" setting is honoured too. Use `useReducedMotion` from `src/lib/motionPreference`, not Motion's own hook.
+- **Fonts are self-hosted** (`@fontsource-variable`), so visiting the site contacts no third party.
+- **Cookie consent** uses [vanilla-cookieconsent](https://github.com/orestbida/cookieconsent) (MIT), configured in `src/lib/consent.ts` and themed in `src/consent.css`. The site sets no cookies today. Categories: necessary (always on), analytics and marketing (off until accepted). "Cookie settings" in the footer reopens the choices.
+- **Adding analytics or ads later:** do not add a `<script>` tag. Register the loader so it only runs after consent, and update the category text in `consent.ts` (it currently says nothing is loaded):
+
+```ts
+import { onCategory } from './lib/consent'
+onCategory('analytics', () => { /* load the analytics script here */ })
+```
+
+The banner text is interface copy, not policy text. Have the attorney confirm it matches the Cookie Policy.
+
 ## Local setup
 
 ```bash
